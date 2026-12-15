@@ -1,0 +1,22 @@
+INSERT INTO ouvrages(id, titre, auteur, isbn, annee_publication, nomber_exemplaires)
+VALUES
+(1, 'La Boîte à Merveilles', 'Ahmed Sefrioui', '9782020014564', 1954, 15),
+(2, 'Le Passé simple', 'Driss Chraïbi', '9782070377176', 1954, 12),
+(3, 'L''Enfant de sable', 'Tahar Ben Jelloun', '9782020092999', 1985, 14),
+(4, 'La Nuit sacrée', 'Tahar Ben Jelloun', '9782020102834', 1987, 10),
+(5, 'Le Pain nu', 'Mohamed Choukri', '9782020312141', 1973, 11),
+(6, 'Le Petit Prince', 'Antoine de Saint-Exupéry', '9782070612758', 1943, 25),
+(7, 'L''Étranger', 'Albert Camus', '9782070360024', 1942, 18),
+(8, 'Les Misérables', 'Victor Hugo', '9782253096337', 1862, 10),
+(9, '1984', 'George Orwell', '9782070368228', 1949, 16),
+(10, 'L''Alchimiste', 'Paulo Coelho', '9782290004449', 1988, 20),
+(11, 'Le Dernier Jour d''un condamné', 'Victor Hugo', '9782253006114', 1829, 22),
+(12, 'Antigone', 'Jean Anouilh', '9782710330400', 1944, 30),
+(13, 'Candide', 'Voltaire', '9782253006336', 1759, 14),
+(14, 'Le Père Goriot', 'Honoré de Balzac', '9782253008811', 1835, 12),
+(15, 'Madame Bovary', 'Gustave Flaubert', '9782070413119', 1857, 10),
+(16, 'Une si longue lettre', 'Mariama Bâ', '9782842612894', 1979, 13),
+(17, 'Crime et Châtiment', 'Fiodor Dostoïevski', '9782070419234', 1866, 11),
+(18, 'Cent ans de solitude', 'Gabriel García Márquez', '9782020238113', 1967, 15),
+(19, 'Le Nom de la rose', 'Umberto Eco', '9782253033134', 1980, 10),
+(20, 'Clean Code', 'Robert C. Martin', '9780132350884', 2008, 17);
