@@ -1,0 +1,234 @@
+Last login: Wed Dec 16 08:35:19 on console
+
+The default interactive shell is now zsh.
+To update your account to use zsh, please run `chsh -s /bin/zsh`.
+For more details, please visit https://support.apple.com/kb/HT208050.
+MACs-MacBook-Pro-2:~ mac$ colima start
+INFO[0001] starting colima                              
+INFO[0001] runtime: docker                              
+INFO[0002] starting ...                                  context=vm
+INFO[0017] provisioning ...                              context=docker
+INFO[0021] starting ...                                  context=docker
+INFO[0023] done                                         
+MACs-MacBook-Pro-2:~ mac$ docker start bibliotech-db
+bibliotech-db
+MACs-MacBook-Pro-2:~ mac$ docker ps
+CONTAINER ID   IMAGE         COMMAND                  CREATED        STATUS         PORTS                                         NAMES
+9f01f0e99247   postgres:17   "docker-entrypoint.s…"   22 hours ago   Up 5 seconds   0.0.0.0:5432->5432/tcp, [::]:5432->5432/tcp   bibliotech-db
+MACs-MacBook-Pro-2:~ mac$ cd desktop/projets/BiblioTech/
+MACs-MacBook-Pro-2:BiblioTech mac$ docker exec -it bibliotech-db psql -U admin -d bibliotech
+psql (17.12 (Debian 17.12-1.pgdg13+1))
+Type "help" for help.
+
+bibliotech=# \dt
+             List of relations
+ Schema |       Name        | Type  | Owner 
+--------+-------------------+-------+-------
+ public | adherents         | table | admin
+ public | categories        | table | admin
+ public | ouvrage_categorie | table | admin
+ public | ouvrages          | table | admin
+ public | prets             | table | admin
+(5 rows)
+
+bibliotech=# SELECT * FROM adherents 
+bibliotech-# SELECT * FROM adherents;
+ERROR:  syntax error at or near "SELECT"
+LINE 2: SELECT * FROM adherents;
+        ^
+bibliotech=# SELECT * FROM adherents;
+
+
+
+
+
+
+
+
+bibliotech=# SELECT * FROM adherents;
+ id |    nom     | prenom  |           email           | telephone  | date_inscription |  statut  
+----+------------+---------+---------------------------+------------+------------------+----------
+  1 | Amrani     | Mohamed | mohamed@mail.com          | 0612345678 | 2026-01-10       | actif
+  2 | Jaber      | Anass   | anass@gmail.com           | 0600112233 | 2026-01-11       | suspendu
+  3 | Alami      | Ahmed   | ahmed@outlook.com         | 0611223344 | 2026-01-12       | suspendu
+  4 | Bennani    | Karim   | karim.bennani@mail.com    | 0634567890 | 2026-01-13       | actif
+  5 | Idrissi    | Salma   | salma.idrissi@mail.com    | 0645678901 | 2026-01-14       | actif
+  6 | Tazi       | Mehdi   | mehdi.tazi@mail.com       | 0656789012 | 2026-02-15       | suspendu
+  7 | Chraibi    | Nadia   | nadia.chraibi@mail.com    | 0667890123 | 2026-01-16       | actif
+  8 | Berrada    | Omar    | omar.berrada@mail.com     | 0678901234 | 2026-05-11       | actif
+  9 | Mansouri   | Zineb   | zineb.mansouri@mail.com   | 0712345678 | 2026-06-03       | suspendu
+ 10 | Kabbaj     | Amine   | amine.kabbaj@mail.com     | 0723456789 | 2026-06-29       | actif
+ 11 | Fassi      | Imane   | imane.fassi@mail.com      | 0689012345 | 2026-07-14       | actif
+ 12 | Benjelloun | Tarik   | tarik.benjelloun@mail.com | 0690123456 | 2026-08-09       | suspendu
+(12 rows)
+
+bibliotech=# SELECT COUNT(*) FROM ouvrage_categorie;
+ count 
+-------
+     0
+(1 row)
+
+bibliotech=# \q
+MACs-MacBook-Pro-2:BiblioTech mac$ docker exec -it bibliotech-db psql -U admin -d bibliotech_test
+psql (17.12 (Debian 17.12-1.pgdg13+1))
+Type "help" for help.
+
+bibliotech_test=# SELECT current_database();
+ current_database 
+------------------
+ bibliotech_test
+(1 row)
+
+bibliotech_test=# \dt
+             List of relations
+ Schema |       Name        | Type  | Owner 
+--------+-------------------+-------+-------
+ public | adherents         | table | admin
+ public | categories        | table | admin
+ public | ouvrage_categorie | table | admin
+ public | ouvrages          | table | admin
+ public | prets             | table | admin
+(5 rows)
+
+bibliotech_test=# SELECT 'adherents' AS table_name, COUNT(*) AS total FROM adherents;
+ table_name | total 
+------------+-------
+ adherents  |     0
+(1 row)
+
+bibliotech_test=# SELECT 'adherents', COUNT(*) FROM adherents
+UNION ALL
+SELECT 'ouvrages', COUNT(*) FROM ouvrages
+UNION ALL
+SELECT 'prets', COUNT(*) FROM prets
+UNION ALL
+SELECT 'categories', COUNT(*) FROM categories
+UNION ALL
+SELECT 'ouvrage_categorie', COUNT(*) FROM ouvrage_categorie;
+     ?column?      | count 
+-------------------+-------
+ adherents         |     0
+ ouvrages          |     0
+ prets             |     0
+ categories        |     0
+ ouvrage_categorie |     0
+(5 rows)
+
+bibliotech_test=# 
+bibliotech_test=# \q
+MACs-MacBook-Pro-2:BiblioTech mac$ docker exec -i bibliotech-db psql -v ON_ERROR_STOP=1 -U admin -d bibliotech_test < data/insert_data.sql 
+INSERT 0 12
+MACs-MacBook-Pro-2:BiblioTech mac$ docker exec -it bibliotech-db psql -U admin -d bibliotech_test
+psql (17.12 (Debian 17.12-1.pgdg13+1))
+Type "help" for help.
+
+bibliotech_test=# SELECT COUNT(*) FROM adherents;
+ count 
+-------
+    12
+(1 row)
+
+bibliotech_test=# \q
+MACs-MacBook-Pro-2:BiblioTech mac$ docker exec -i bibliotech-db psql -v ON_ERROR_STOP=1 -U admin -d bibliotech_test < data/insert_ouvrages.sql 
+INSERT 0 20
+MACs-MacBook-Pro-2:BiblioTech mac$ docker exec -it bibliotech-db psql -U admin -d bibliotech_test
+psql (17.12 (Debian 17.12-1.pgdg13+1))
+Type "help" for help.
+
+bibliotech_test=# SELECT COUNT(*) FROM ouvrages;
+ count 
+-------
+    20
+(1 row)
+
+bibliotech_test=# \q 
+MACs-MacBook-Pro-2:BiblioTech mac$ docker exec -i bibliotech-db psql -v ON_ERROR_STOP=1 -U admin -d bibliotech_test < data/insert_categories.sql 
+MACs-MacBook-Pro-2:BiblioTech mac$ docker exec -it bibliotech-db psql -U admin -d bibliotech_test
+psql (17.12 (Debian 17.12-1.pgdg13+1))
+Type "help" for help.
+
+bibliotech_test=# SELECT COUNT(*) FROM categories;
+ count 
+-------
+     0
+(1 row)
+
+bibliotech_test=# \q
+MACs-MacBook-Pro-2:BiblioTech mac$ cat data/insert_categories.sql 
+MACs-MacBook-Pro-2:BiblioTech mac$ cat data/insert_ouvrages.sql
+INSERT INTO ouvrages(id, titre, auteur, isbn, annee_publication, nomber_exemplaires)
+VALUES
+(1, 'La Boîte à Merveilles', 'Ahmed Sefrioui', '9782020014564', 1954, 15),
+(2, 'Le Passé simple', 'Driss Chraïbi', '9782070377176', 1954, 12),
+(3, 'L''Enfant de sable', 'Tahar Ben Jelloun', '9782020092999', 1985, 14),
+(4, 'La Nuit sacrée', 'Tahar Ben Jelloun', '9782020102834', 1987, 10),
+(5, 'Le Pain nu', 'Mohamed Choukri', '9782020312141', 1973, 11),
+(6, 'Le Petit Prince', 'Antoine de Saint-Exupéry', '9782070612758', 1943, 25),
+(7, 'L''Étranger', 'Albert Camus', '9782070360024', 1942, 18),
+(8, 'Les Misérables', 'Victor Hugo', '9782253096337', 1862, 10),
+(9, '1984', 'George Orwell', '9782070368228', 1949, 16),
+(10, 'L''Alchimiste', 'Paulo Coelho', '9782290004449', 1988, 20),
+(11, 'Le Dernier Jour d''un condamné', 'Victor Hugo', '9782253006114', 1829, 22),
+(12, 'Antigone', 'Jean Anouilh', '9782710330400', 1944, 30),
+(13, 'Candide', 'Voltaire', '9782253006336', 1759, 14),
+(14, 'Le Père Goriot', 'Honoré de Balzac', '9782253008811', 1835, 12),
+(15, 'Madame Bovary', 'Gustave Flaubert', '9782070413119', 1857, 10),
+(16, 'Une si longue lettre', 'Mariama Bâ', '9782842612894', 1979, 13),
+(17, 'Crime et Châtiment', 'Fiodor Dostoïevski', '9782070419234', 1866, 11),
+(18, 'Cent ans de solitude', 'Gabriel García Márquez', '9782020238113', 1967, 15),
+(19, 'Le Nom de la rose', 'Umberto Eco', '9782253033134', 1980, 10),
+(20, 'Clean Code', 'Robert C. Martin', '9780132350884', 2008, 17);MACs-MacBook-Pro-2:BiblioTech mac$ nano data/insert_categories.sql 
+
+  UW PICO 5.09                       File: data/insert_categories.sql                        Modified  
+
+INSERT INTO categories( 
+ id, libelle, description 
+)
+VALUES
+(1, 'Littérature marocaine', 'Œuvres littéraires des auteurs marocains'),
+(2, 'Roman classique', 'Romans classiques de la littérature'),
+(3, 'Littérature étrangère', 'Œuvres littéraires internationales'),
+(4, 'Théâtre', 'Pièces de théâtre et œuvres dramatiques'),
+(5, 'Informatique', 'Livres sur l informatique et la programmation');
+O
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+                                             [ Cancelled ]                                             
+^G Get Help      ^O WriteOut      ^R Read File     ^Y Prev Pg       ^K Cut Text      ^C Cur Pos       
+^X Exit          ^J Justify       ^W Where is      ^V Next Pg       ^U UnCut Text    ^T To Spell      

@@ -12,7 +12,7 @@ CREATE TABLE ouvrages (
     id INTEGER PRIMARY KEY,
     titre VARCHAR(100),
     auteur VARCHAR(100),
-    isbn VARCHAR(100),
+    isbn VARCHAR(100) UNIQUE,
     annee_publication SMALLINT,
     nomber_exemplaires INTEGER CHECK (nomber_exemplaires >= 10)
 );
